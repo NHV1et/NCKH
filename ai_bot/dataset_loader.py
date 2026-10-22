@@ -1,16 +1,12 @@
-
 from pathlib import Path
-
 import pandas as pd
 from sklearn.model_selection import train_test_split
-
 from ai_bot.feature_schema import (
     FEATURE_COLUMNS,
     LABEL_COLUMN,
     validate_dataset_columns,
     validate_feature_value,
 )
-
 
 def load_dataset(
     fake_path="ai_bot/data/fake.csv",
@@ -19,7 +15,6 @@ def load_dataset(
     random_state=42,
 ):
     """Đọc, kiểm tra và gộp hai dataset fake/real."""
-
     # 1. Kiểm tra đường dẫn
     fake_path = Path(fake_path)
     real_path = Path(real_path)
@@ -115,7 +110,6 @@ def load_dataset(
             "Có domain trùng giữa các mẫu. "
             "Hãy kiểm tra nhãn và loại bỏ trùng trước khi train."
         )
-
     # 9. Chia train/test
     X_train, X_test, y_train, y_test = train_test_split(
         X,

@@ -1,7 +1,5 @@
 from typing import List, Literal, Optional
-
 from pydantic import BaseModel, Field
-
 
 class FeatureImpact(BaseModel):
     """Mức độ ảnh hưởng của feature theo SHAP."""
@@ -23,7 +21,6 @@ class FeatureImpact(BaseModel):
             "Dấu và độ lớn được diễn giải theo output mà SHAP giải thích."
         )
     )
-
 
 class DetectionResult(BaseModel):
     """Kết quả phát hiện website phishing."""

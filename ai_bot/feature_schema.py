@@ -18,13 +18,10 @@ from math import isfinite
 from numbers import Real
 from typing import Any
 
-
 SCHEMA_VERSION = "1.0.0"
 
-# ============================================================
 # 1. DANH SÁCH FEATURE
 # Thứ tự này sẽ được dùng khi tạo đầu vào cho model.
-# ============================================================
 
 FEATURE_COLUMNS = [
     "has_ip_address_in_url",
@@ -59,11 +56,7 @@ METADATA_COLUMNS = [
     "url",
 ]
 
-
-# ============================================================
 # 2. PHÂN LOẠI FEATURE THEO GIÁ TRỊ ĐƯỢC PHÉP
-# ============================================================
-
 BINARY_FEATURES = [
     name
     for name in FEATURE_COLUMNS
@@ -85,11 +78,7 @@ CATEGORICAL_FEATURE_VALUES = {
     "trusted_ssl_certificate": {-1, 0, 1, 2},
 }
 
-
-# ============================================================
 # 3. KIỂM TRA GIÁ TRỊ SỐ
-# ============================================================
-
 def _validate_integer_value(
     feature_name: str,
     value: Any,
@@ -114,7 +103,6 @@ def _validate_integer_value(
         )
 
     return int(value)
-
 
 def validate_feature_value(
     feature_name: str,
@@ -147,12 +135,7 @@ def validate_feature_value(
             )
 
     return number
-
-
-# ============================================================
 # 4. KIỂM TRA VÀ CHUẨN HÓA FEATURE ĐẦU VÀO
-# ============================================================
-
 def validate_features(
     features: Mapping[str, Any],
 ) -> dict[str, int]:
@@ -191,7 +174,6 @@ def validate_features(
 
     return result
 
-
 def get_model_features(
     features: Mapping[str, Any],
 ) -> dict[str, int]:
@@ -199,11 +181,7 @@ def get_model_features(
 
     return validate_features(features)
 
-
-# ============================================================
 # 5. KIỂM TRA CỘT DATASET
-# ============================================================
-
 def validate_dataset_columns(
     columns: list[str],
     require_label: bool = True,

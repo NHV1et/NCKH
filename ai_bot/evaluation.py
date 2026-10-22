@@ -1,13 +1,9 @@
-
 from pathlib import Path
 import json
-
 import matplotlib.pyplot as plt
 import pandas as pd
 import yaml
-
 from xgboost import XGBClassifier
-
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import (
     accuracy_score,
@@ -22,14 +18,9 @@ from sklearn.metrics import (
     RocCurveDisplay,
     PrecisionRecallDisplay,
 )
-
 from ai_bot.dataset_loader import load_dataset
 
-
-# ==========================================
 # PATH
-# ==========================================
-
 BASE_DIR = Path(__file__).resolve().parent
 
 MODEL_PATH = BASE_DIR / "model" / "full_model.json"
@@ -38,16 +29,11 @@ CONFIG_PATH = BASE_DIR / "config.yaml"
 RESULT_DIR = BASE_DIR / "evaluation_results"
 THRESHOLD_PATH = RESULT_DIR / "thresholds.json"
 
-
 # Mục tiêu chọn ngưỡng trên validation.
 TARGET_RECALL = 0.95
 TARGET_PRECISION = 0.95
 
-
-# ==========================================
 # MODEL
-# ==========================================
-
 def create_model(config):
     """Tạo model tạm với cấu hình giống train.py."""
 
@@ -62,12 +48,7 @@ def create_model(config):
         objective="binary:logistic",
         n_jobs=-1,
     )
-
-
-# ==========================================
 # FIND THRESHOLDS
-# ==========================================
-
 def find_thresholds(
     y_val,
     prob_phishing,
@@ -172,11 +153,7 @@ def find_thresholds(
         "precision_target_met": precision_target_met,
     }
 
-
-# ==========================================
 # EVALUATION
-# ==========================================
-
 def evaluate_model():
     """Đánh giá model và lựa chọn ngưỡng ba mức."""
 
@@ -248,10 +225,7 @@ def evaluate_model():
     with open(THRESHOLD_PATH, "w", encoding="utf-8") as f:
         json.dump(thresholds, f, ensure_ascii=False, indent=4)
 
-    # ======================================
     # PREDICTION ON TEST
-    # ======================================
-
     classes = list(model.classes_)
     if 1 not in classes:
         raise ValueError(
@@ -280,10 +254,7 @@ def evaluate_model():
         for prob in y_prob_phishing
     ]
 
-    # ======================================
     # BINARY METRICS
-    # ======================================
-
     accuracy = accuracy_score(y_test, y_pred)
 
     precision = precision_score(
@@ -310,10 +281,7 @@ def evaluate_model():
         labels=model.classes_,
     )
 
-    # ======================================
     # THREE-LEVEL SUMMARY
-    # ======================================
-
     result_counts = pd.Series(y_pred_3class).value_counts()
 
     real_count = int(result_counts.get("real", 0))
@@ -349,10 +317,7 @@ def evaluate_model():
     else:
         high_confidence_precision = None
 
-    # ======================================
     # PRINT RESULTS
-    # ======================================
-
     print("=" * 60)
     print("         XGBOOST PHISHING DETECTION")
     print("                 EVALUATION")
@@ -403,16 +368,12 @@ def evaluate_model():
     else:
         print("Không có mẫu nào được kết luận phishing.")
 
-    # ======================================
     # CONFUSION MATRIX
-    # ======================================
-
     cm = confusion_matrix(
         y_test,
         y_pred,
         labels=[0, 1],
     )
-
     print("\n--- Confusion matrix (threshold = 0.5) ---")
     print(cm)
 
@@ -426,11 +387,7 @@ def evaluate_model():
             zero_division=0,
         )
     )
-
-    # ======================================
     # SAVE PLOTS
-    # ======================================
-
     disp = ConfusionMatrixDisplay(
         confusion_matrix=cm,
         display_labels=["Real", "Fake/Phishing"],
@@ -509,7 +466,6 @@ def evaluate_model():
     print("\nĐã lưu kết quả tại:")
     print(RESULT_DIR)
     print(f"Ngưỡng: {THRESHOLD_PATH}")
-
 
 if __name__ == "__main__":
     evaluate_model()

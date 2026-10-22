@@ -97,7 +97,6 @@ def train_model() -> dict:
         "test_samples": int(len(X_test)),
     }
 
-
 if __name__ == "__main__":
     try:
         result = train_model()

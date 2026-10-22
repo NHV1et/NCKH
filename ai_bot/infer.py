@@ -1,14 +1,11 @@
 from pathlib import Path
 import json
-
 import pandas as pd
 from xgboost import XGBClassifier
-
 from ai_bot.output_schema import DetectionResult
 from ai_bot.explain import explain_prediction
 from ai_bot.llm_client import explain_result
 from ai_bot.threshold import load_thresholds, classify_probability
-
 
 FEATURE_COLUMNS = [
     "has_ip_address_in_url",
@@ -36,11 +33,9 @@ FEATURE_COLUMNS = [
     "high_domain_rating",
 ]
 
-
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_PATH = BASE_DIR / "model" / "full_model.json"
 PROJECT_DIR = BASE_DIR.parent
-
 
 def find_latest_report() -> Path:
     """Tìm report.json mới nhất trong các thư mục scrap_*."""
@@ -53,10 +48,8 @@ def find_latest_report() -> Path:
 
     return max(reports, key=lambda path: path.stat().st_mtime)
 
-
 model = XGBClassifier()
 model.load_model(str(MODEL_PATH))
-
 
 def predict(features: dict) -> DetectionResult:
     """Nhận features và trả về kết quả phát hiện website."""

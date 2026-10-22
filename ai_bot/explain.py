@@ -1,8 +1,6 @@
 import shap
 import pandas as pd
-
 from ai_bot.output_schema import FeatureImpact
-
 
 def explain_prediction(
     model,

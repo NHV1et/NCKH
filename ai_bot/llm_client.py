@@ -7,8 +7,7 @@ client = OpenAI(
     timeout=120.0,
 )
 
-MODEL_NAME = "model-qlks"  
-
+MODEL_NAME = "model-qlks" 
 
 FEATURE_DESCRIPTIONS = {
     "has_ip_address_in_url":
@@ -81,7 +80,6 @@ FEATURE_DESCRIPTIONS = {
         "Feature đánh giá domain theo nguồn hoặc quy tắc thu thập",
 }
 
-
 def explain_result(result):
     feature_lines = []
 
@@ -94,7 +92,6 @@ def explain_result(result):
 
     feature_text = "\n".join(feature_lines)
 
-    
     if result.label == "phishing":
         conclusion = (
             "Mô hình phân loại website là phishing, "
@@ -112,7 +109,6 @@ def explain_result(result):
         )
     else:
         conclusion = f"Mô hình trả về nhãn {result.label}."
-
 
     prompt = f"""
 Bạn là thành phần giải thích kết quả của hệ thống phát hiện

@@ -1,20 +1,16 @@
-
 import asyncio
 import json
 import os
 import sys
 from pathlib import Path
-
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-
 from web_scraper.export import Export
 from ai_bot.infer import predict
 from ai_bot.train import train_model
-
+from ai_bot.dataset_manager import update_dataset
 
 PROJECT_DIR = Path(__file__).resolve().parent
-
 
 def find_latest_report() -> Path:
     """Tìm report.json mới nhất trong các thư mục scrap_*."""
@@ -27,7 +23,6 @@ def find_latest_report() -> Path:
         )
 
     return max(reports, key=lambda path: path.stat().st_mtime)
-
 
 def load_report() -> tuple[dict, Path]:
     """Đọc dữ liệu features từ report.json mới nhất."""
@@ -44,7 +39,6 @@ def load_report() -> tuple[dict, Path]:
 
     return features, report_path
 
-
 def print_json(data):
     """In dữ liệu dưới dạng JSON dễ đọc."""
 
@@ -60,7 +54,6 @@ def print_json(data):
         default=str,
     ))
 
-
 async def print_mcp_result(result):
     """In kết quả trả về từ MCP."""
 
@@ -73,7 +66,6 @@ async def print_mcp_result(result):
 
     if result.is_error:
         print("MCP tool thực thi thất bại.")
-
 
 def get_mcp_server_params():
     """Thông số khởi chạy MCP server."""
@@ -89,28 +81,14 @@ def get_mcp_server_params():
         },
     )
 
-
 def direct_train():
     """Choice 1: train model trực tiếp."""
 
     result = train_model()
     print_json(result)
 
-
-def direct_analyze():
-    """Choice 2: phân tích report trực tiếp."""
-
-    features, report_path = load_report()
-
-    print(f"Đọc báo cáo: {report_path}")
-    print("Đang phân tích website...")
-
-    result = predict(features)
-    print_json(result)
-
-
 def direct_scrape(domain: str):
-    """Choice 3: cào website trực tiếp, không qua MCP."""
+    """Choice 2: cào website trực tiếp, không qua MCP."""
 
     scraper = Export(domain)
     scraper.get_surface_features()
@@ -127,8 +105,34 @@ def direct_scrape(domain: str):
 
     print(f"Cào website thành công: {domain}")
     print(f"Báo cáo đã lưu tại: {report_path}")
+    
+def direct_analyze():
+    """Choice 3: phân tích report trực tiếp và cập nhật dataset."""
 
+    features, report_path = load_report()
 
+    print(f"Đọc báo cáo: {report_path}")
+    print("Đang phân tích website...")
+
+    result = predict(features)
+    print_json(result)
+
+    # Lấy domain từ tên thư mục chứa report, nếu thư mục có tên phù hợp.
+    # Tốt nhất nên lấy domain từ metadata hoặc lưu riêng khi crawl.
+    domain = input("Nhập domain của website trong report: ").strip()
+
+    if not domain:
+        print("Không có domain, bỏ qua cập nhật dataset.")
+        return
+
+    message = update_dataset(
+        domain=domain,
+        features=features,
+        result=result,
+    )
+    print(f"Cập nhật dataset: {message}")
+
+#mcp
 async def mcp_scrape_and_analyze(domain: str):
     """Choice 4: dùng MCP cào website rồi phân tích."""
 
@@ -183,13 +187,51 @@ async def mcp_scrape_and_analyze(domain: str):
 
             # Bước 2: gọi tool AI phân tích
             print("\nĐang phân tích bằng AI_BOT...")
-
+            
             analysis_result = await session.call_tool(
                 "analyze_website",
                 arguments={"features": features},
             )
 
-            await print_mcp_result(analysis_result)
+            if analysis_result.is_error:
+                await print_mcp_result(analysis_result)
+                return
+
+            # Đọc kết quả phân tích do MCP trả về
+            result_data = None
+
+            for item in analysis_result.content or []:
+                if not hasattr(item, "text"):
+                    continue
+
+                try:
+                    candidate = json.loads(item.text)
+                except json.JSONDecodeError:
+                    continue
+
+                if isinstance(candidate, dict) and "label" in candidate:
+                    result_data = candidate
+                    break
+
+            if result_data is None:
+                print("Không đọc được nhãn từ kết quả phân tích MCP.")
+                return
+
+            print_json(result_data)
+
+            # Chuyển kết quả JSON thành object có thuộc tính label
+            from types import SimpleNamespace
+
+            result = SimpleNamespace(label=result_data["label"])
+
+            # Cập nhật dataset bằng domain đã nhập và features vừa cào
+            message = update_dataset(
+                domain=domain,
+                features=features,
+                result=result,
+            )
+
+            print(f"Cập nhật dataset: {message}")
 
 
 async def cli_menu():
@@ -251,7 +293,6 @@ async def cli_menu():
 
         else:
             print("Lựa chọn không hợp lệ.")
-
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):

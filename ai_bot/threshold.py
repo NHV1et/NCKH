@@ -1,12 +1,8 @@
-
 from pathlib import Path
-
 import yaml
-
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_PATH = BASE_DIR / "config.yaml"
-
 
 def load_thresholds() -> tuple[float, float]:
     """Đọc hai ngưỡng phân loại từ config.yaml."""
@@ -30,7 +26,6 @@ def load_thresholds() -> tuple[float, float]:
         )
 
     return low, high
-
 
 def classify_probability(
     fake_probability: float,
