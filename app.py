@@ -1,10 +1,7 @@
 import asyncio
 import json
-import os
 import sys
 from pathlib import Path
-from mcp import ClientSession, StdioServerParameters
-from mcp.client.stdio import stdio_client
 from web_scraper.export import Export
 from ai_bot.infer import predict
 from ai_bot.train import train_model
@@ -12,85 +9,49 @@ from ai_bot.dataset_manager import update_dataset
 
 PROJECT_DIR = Path(__file__).resolve().parent
 
-def find_latest_report() -> Path:
-    """Tìm report.json mới nhất trong các thư mục scrap_*."""
-
-    reports = list(PROJECT_DIR.glob("scrap_*/report.json"))
-
-    if not reports:
-        raise FileNotFoundError(
-            f"Không tìm thấy report.json tại {PROJECT_DIR}"
-        )
-
-    return max(reports, key=lambda path: path.stat().st_mtime)
-
-def load_report() -> tuple[dict, Path]:
-    """Đọc dữ liệu features từ report.json mới nhất."""
-
-    report_path = find_latest_report()
-
-    with report_path.open("r", encoding="utf-8") as f:
-        features = json.load(f)
-
-    if not isinstance(features, dict):
-        raise ValueError(
-            f"{report_path} phải chứa một JSON object."
-        )
-
-    return features, report_path
 
 def print_json(data):
-    """In dữ liệu dưới dạng JSON dễ đọc."""
+    """In kết quả JSON và hiển thị explanation riêng."""
 
     if hasattr(data, "model_dump"):
         data = data.model_dump()
     elif hasattr(data, "dict"):
         data = data.dict()
 
-    print(json.dumps(
-        data,
-        ensure_ascii=False,
-        indent=2,
-        default=str,
-    ))
+    if isinstance(data, dict) and "explanation" in data:
+        explanation = data.pop("explanation")
 
-async def print_mcp_result(result):
-    """In kết quả trả về từ MCP."""
+        print(json.dumps(
+            data,
+            ensure_ascii=False,
+            indent=2,
+            default=str,
+        ))
 
-    for item in result.content or []:
-        if hasattr(item, "text"):
-            try:
-                print_json(json.loads(item.text))
-            except json.JSONDecodeError:
-                print(item.text)
+        print("\n===== GIẢI THÍCH =====")
+        print(explanation)
 
-    if result.is_error:
-        print("MCP tool thực thi thất bại.")
+    else:
+        print(json.dumps(
+            data,
+            ensure_ascii=False,
+            indent=2,
+            default=str,
+        ))
 
-def get_mcp_server_params():
-    """Thông số khởi chạy MCP server."""
-
-    return StdioServerParameters(
-        command=sys.executable,
-        args=["-u", "-m", "mcp_sv.server"],
-        cwd=str(PROJECT_DIR),
-        env={
-            **os.environ,
-            "PYTHONUTF8": "1",
-            "PYTHONIOENCODING": "utf-8",
-        },
-    )
 
 def direct_train():
-    """Choice 1: train model trực tiếp."""
+    """Chức năng 1: Huấn luyện model XGBoost."""
 
     result = train_model()
     print_json(result)
 
+
 def direct_scrape(domain: str):
-    """Choice 2: cào website trực tiếp, không qua MCP."""
+    """Cào website và lưu report.json."""
 
     scraper = Export(domain)
+
     scraper.get_surface_features()
     scraper.to_json()
 
@@ -103,176 +64,152 @@ def direct_scrape(domain: str):
             f"Không tìm thấy báo cáo: {report_path}"
         )
 
-    print(f"Cào website thành công: {domain}")
+    print(f"\nCào website thành công: {domain}")
     print(f"Báo cáo đã lưu tại: {report_path}")
-    
-def direct_analyze():
-    """Choice 3: phân tích report trực tiếp và cập nhật dataset."""
 
-    features, report_path = load_report()
+    return report_path
 
-    print(f"Đọc báo cáo: {report_path}")
-    print("Đang phân tích website...")
 
+def load_report(report_path: Path):
+    """Đọc features từ report.json."""
+
+    with report_path.open("r", encoding="utf-8") as f:
+        features = json.load(f)
+
+    if not isinstance(features, dict):
+        raise ValueError(
+            "report.json phải chứa một JSON object."
+        )
+
+    return features
+
+
+def analyze_website(domain: str, report_path: Path):
+    """
+    Phân tích website bằng XGBoost
+    và cập nhật dataset sau khi phân tích.
+    """
+
+    # Bước 1: Đọc features
+    features = load_report(report_path)
+
+    print("\nĐang phân tích website bằng XGBoost...")
+
+    # Bước 2: Dự đoán
     result = predict(features)
+
+    print("\n===== KẾT QUẢ PHÂN TÍCH =====")
     print_json(result)
 
-    # Lấy domain từ tên thư mục chứa report, nếu thư mục có tên phù hợp.
-    # Tốt nhất nên lấy domain từ metadata hoặc lưu riêng khi crawl.
-    domain = input("Nhập domain của website trong report: ").strip()
-
-    if not domain:
-        print("Không có domain, bỏ qua cập nhật dataset.")
-        return
+    # Bước 3: Cập nhật dataset
+    print("\nĐang kiểm tra và cập nhật dataset...")
 
     message = update_dataset(
         domain=domain,
         features=features,
         result=result,
     )
-    print(f"Cập nhật dataset: {message}")
 
-#mcp
-async def mcp_scrape_and_analyze(domain: str):
-    """Choice 4: dùng MCP cào website rồi phân tích."""
+    print(f"Kết quả cập nhật: {message}")
 
-    server_params = get_mcp_server_params()
+    return result
 
-    async with stdio_client(server_params) as (read, write):
-        async with ClientSession(read, write) as session:
-            await session.initialize()
-            print("Đã kết nối MCP.")
 
-            # Bước 1: gọi tool cào website
-            print(f"\nĐang cào website: {domain}")
+def scrape_and_analyze(domain: str):
+    """
+    Cào website -> phân tích -> cập nhật dataset.
+    """
 
-            scan_result = await session.call_tool(
-                "scan_website",
-                arguments={"domain": domain},
-            )
+    # Bước 1: Cào website
+    report_path = direct_scrape(domain)
 
-            if scan_result.is_error:
-                await print_mcp_result(scan_result)
-                return
+    # Bước 2: Phân tích và cập nhật dataset
+    result = analyze_website(domain, report_path)
 
-            # Lấy dữ liệu do tool cào trả về
-            scan_data = None
+    return result
 
-            for item in scan_result.content or []:
-                if not hasattr(item, "text"):
-                    continue
 
-                try:
-                    candidate = json.loads(item.text)
-                except json.JSONDecodeError:
-                    continue
+async def run_in_background(func, *args):
+    """Chạy tác vụ đồng bộ mà không chặn event loop."""
 
-                if isinstance(candidate, dict):
-                    scan_data = candidate
-                    break
+    loop = asyncio.get_running_loop()
 
-            if not isinstance(scan_data, dict):
-                print("Không đọc được dữ liệu trả về từ MCP Scraper.")
-                return
-
-            features = scan_data.get("features")
-
-            if not isinstance(features, dict):
-                print("MCP Scraper không trả về features hợp lệ.")
-                return
-
-            print("\nCào website thành công.")
-            if scan_data.get("report_path"):
-                print(f"Báo cáo: {scan_data['report_path']}")
-
-            # Bước 2: gọi tool AI phân tích
-            print("\nĐang phân tích bằng AI_BOT...")
-            
-            analysis_result = await session.call_tool(
-                "analyze_website",
-                arguments={"features": features},
-            )
-
-            if analysis_result.is_error:
-                await print_mcp_result(analysis_result)
-                return
-
-            # Đọc kết quả phân tích do MCP trả về
-            result_data = None
-
-            for item in analysis_result.content or []:
-                if not hasattr(item, "text"):
-                    continue
-
-                try:
-                    candidate = json.loads(item.text)
-                except json.JSONDecodeError:
-                    continue
-
-                if isinstance(candidate, dict) and "label" in candidate:
-                    result_data = candidate
-                    break
-
-            if result_data is None:
-                print("Không đọc được nhãn từ kết quả phân tích MCP.")
-                return
-
-            print_json(result_data)
-
-            # Chuyển kết quả JSON thành object có thuộc tính label
-            from types import SimpleNamespace
-
-            result = SimpleNamespace(label=result_data["label"])
-
-            # Cập nhật dataset bằng domain đã nhập và features vừa cào
-            message = update_dataset(
-                domain=domain,
-                features=features,
-                result=result,
-            )
-
-            print(f"Cập nhật dataset: {message}")
+    return await loop.run_in_executor(
+        None,
+        lambda: func(*args),
+    )
 
 
 async def cli_menu():
     while True:
-        print("\n=== WEBSITE DETECTION ===")
-        print("1. Train model xgboost")
+        print("\n========== WEBSITE DETECTION ==========")
+        print("1. Train model XGBoost")
         print("2. Cào website")
         print("3. Phân tích website từ report.json")
-        print("4. Cào và phân tích website(MCP)")
+        print("4. Cào và phân tích website")
         print("0. Thoát")
 
         choice = input("Chọn chức năng: ").strip()
 
         if choice == "1":
             try:
-                direct_train()
+                await run_in_background(direct_train)
+
             except Exception as e:
                 print(f"Lỗi train model: {e}")
 
         elif choice == "2":
-            domain = input("Nhập domain cần cào: ").strip()
+            domain = input(
+                "Nhập domain cần cào: "
+            ).strip()
 
             if not domain:
                 print("Domain không được để trống!")
                 continue
 
             try:
-                loop = asyncio.get_running_loop()
-                await loop.run_in_executor(
-                    None,
+                await run_in_background(
                     direct_scrape,
                     domain,
                 )
+
             except Exception as e:
                 print(f"Lỗi cào website: {e}")
 
         elif choice == "3":
+            domain = input(
+                "Nhập domain của report cần phân tích: "
+            ).strip()
+
+            if not domain:
+                print("Domain không được để trống!")
+                continue
+
             try:
-                direct_analyze()
+                # Tìm report mới nhất
+                reports = list(
+                    PROJECT_DIR.glob("scrap_*/report.json")
+                )
+
+                if not reports:
+                    raise FileNotFoundError(
+                        "Không tìm thấy report.json."
+                    )
+
+                report_path = max(
+                    reports,
+                    key=lambda path: path.stat().st_mtime,
+                )
+
+                await run_in_background(
+                    analyze_website,
+                    domain,
+                    report_path,
+                )
+
             except Exception as e:
                 print(f"Lỗi phân tích website: {e}")
+
         elif choice == "4":
             domain = input(
                 "Nhập domain cần cào và phân tích: "
@@ -283,18 +220,24 @@ async def cli_menu():
                 continue
 
             try:
-                await mcp_scrape_and_analyze(domain)
+                await run_in_background(
+                    scrape_and_analyze,
+                    domain,
+                )
+
             except Exception as e:
-                print(f"Lỗi chạy pipeline MCP: {e}")
+                print(f"Lỗi cào và phân tích website: {e}")
 
         elif choice == "0":
-            print("Đã thoát.")
+            print("Đã thoát chương trình.")
             break
 
         else:
-            print("Lựa chọn không hợp lệ.")
+            print("Lựa chọn không hợp lệ!")
+
 
 if __name__ == "__main__":
+
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(
             encoding="utf-8",

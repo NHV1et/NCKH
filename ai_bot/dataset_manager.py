@@ -1,8 +1,10 @@
+
 import csv
-import json
 from pathlib import Path
 from datetime import datetime, timezone
+
 import pandas as pd
+
 from ai_bot.feature_schema import (
     FEATURE_COLUMNS,
     LABEL_COLUMN,
@@ -11,9 +13,10 @@ from ai_bot.feature_schema import (
 )
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
+
 FAKE_PATH = DATA_DIR / "fake.csv"
 REAL_PATH = DATA_DIR / "real.csv"
-SUSPICIOUS_PATH = DATA_DIR / "suspicious.json"
+SUSPICIOUS_PATH = DATA_DIR / "suspicious.csv"
 
 
 def normalize_domain(domain: str) -> str:
@@ -40,13 +43,81 @@ def get_existing_domains():
     return domains
 
 
+def update_suspicious_dataset(domain: str, row: dict) -> str:
+    """Thêm hoặc cập nhật domain trong suspicious.csv."""
+
+    fieldnames = [
+        "domain",
+        *FEATURE_COLUMNS,
+        "predicted_label",
+        "status",
+        "last_scanned",
+    ]
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    now = datetime.now(timezone.utc).isoformat()
+
+    # Đọc dữ liệu suspicious hiện có.
+    records = []
+
+    if SUSPICIOUS_PATH.exists() and SUSPICIOUS_PATH.stat().st_size > 0:
+        df = pd.read_csv(SUSPICIOUS_PATH)
+
+        if "domain" not in df.columns:
+            raise ValueError("suspicious.csv không có cột domain")
+
+        records = df.to_dict(orient="records")
+
+    # Kiểm tra domain đã tồn tại chưa.
+    for record in records:
+        if normalize_domain(record["domain"]) == domain:
+            for column in FEATURE_COLUMNS:
+                record[column] = row[column]
+
+            record["predicted_label"] = "suspicious"
+            record["last_scanned"] = now
+
+            # Giữ nguyên status cũ nếu đã tồn tại.
+            if not record.get("status"):
+                record["status"] = "pending_review"
+
+            break
+    else:
+        # Domain chưa tồn tại thì thêm mới.
+        new_record = {
+            "domain": domain,
+            **row,
+            "predicted_label": "suspicious",
+            "status": "pending_review",
+            "last_scanned": now,
+        }
+
+        records.append(new_record)
+
+    # Ghi lại toàn bộ dữ liệu vào CSV.
+    with SUSPICIOUS_PATH.open(
+        "w",
+        newline="",
+        encoding="utf-8-sig",
+    ) as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(records)
+
+    return "Đã cập nhật domain trong suspicious.csv"
+
+
 def update_dataset(domain: str, features: dict, result) -> str:
     """
-    Thêm website mới vào fake.csv, real.csv hoặc suspicious.json.
+    Thêm website mới vào fake.csv, real.csv hoặc suspicious.csv.
 
-    result.label: real / phishing / suspicious
-    Dataset CSV chỉ sử dụng label 0 / 1.
+    result.label:
+        - real       -> real.csv, label = 0
+        - phishing   -> fake.csv, label = 1
+        - suspicious -> suspicious.csv
     """
+
     domain = normalize_domain(domain)
 
     if not domain:
@@ -67,52 +138,28 @@ def update_dataset(domain: str, features: dict, result) -> str:
     if extra:
         raise ValueError(f"Features không hợp lệ: {sorted(extra)}")
 
-    row = {column: features[column] for column in FEATURE_COLUMNS}
+    row = {
+        column: features[column]
+        for column in FEATURE_COLUMNS
+    }
 
     for column, value in row.items():
         validate_feature_value(column, value)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    # SUSPICIOUS: lưu riêng, không đưa vào dataset train.
+    # SUSPICIOUS: lưu riêng vào suspicious.csv.
     if label_name == "suspicious":
-        records = []
-
-        if SUSPICIOUS_PATH.exists():
-            with SUSPICIOUS_PATH.open("r", encoding="utf-8") as f:
-                records = json.load(f)
-
-        for record in records:
-            if normalize_domain(record["domain"]) == domain:
-                record["features"] = row
-                record["last_scanned"] = datetime.now(
-                    timezone.utc
-                ).isoformat()
-                record["predicted_label"] = "suspicious"
-
-                with SUSPICIOUS_PATH.open("w", encoding="utf-8") as f:
-                    json.dump(records, f, ensure_ascii=False, indent=2)
-
-                return "Domain đã có trong suspicious; đã cập nhật lần scan"
-
-        records.append({
-            "domain": domain,
-            "features": row,
-            "predicted_label": "suspicious",
-            "status": "pending_review",
-            "last_scanned": datetime.now(timezone.utc).isoformat(),
-        })
-
-        with SUSPICIOUS_PATH.open("w", encoding="utf-8") as f:
-            json.dump(records, f, ensure_ascii=False, indent=2)
-
-        return "Đã thêm domain vào suspicious.json"
+        return update_suspicious_dataset(domain, row)
 
     # REAL / PHISHING: kiểm tra domain ở cả hai CSV.
     existing = get_existing_domains()
 
     if domain in existing:
-        return "Domain đã tồn tại trong fake.csv hoặc real.csv; không thêm"
+        return (
+            "Domain đã tồn tại trong fake.csv hoặc real.csv; "
+            "không thêm"
+        )
 
     target_path = REAL_PATH if label_name == "real" else FAKE_PATH
     label_value = 0 if label_name == "real" else 1
@@ -123,14 +170,21 @@ def update_dataset(domain: str, features: dict, result) -> str:
         LABEL_COLUMN: label_value,
     }
 
-    # Nếu file đã tồn tại, đảm bảo schema không bị lệch.
+    # Kiểm tra schema CSV hiện tại.
     if target_path.exists() and target_path.stat().st_size > 0:
         df = pd.read_csv(target_path)
         df = df.rename(columns={"Label": "label"})
 
-        validate_dataset_columns(list(df.columns), require_label=True)
+        validate_dataset_columns(
+            list(df.columns),
+            require_label=True,
+        )
 
-        expected_columns = ["domain", *FEATURE_COLUMNS, LABEL_COLUMN]
+        expected_columns = [
+            "domain",
+            *FEATURE_COLUMNS,
+            LABEL_COLUMN,
+        ]
 
         if set(df.columns) != set(expected_columns):
             raise ValueError(
@@ -140,15 +194,29 @@ def update_dataset(domain: str, features: dict, result) -> str:
 
         fieldnames = list(df.columns)
     else:
-        fieldnames = ["domain", *FEATURE_COLUMNS, LABEL_COLUMN]
+        fieldnames = [
+            "domain",
+            *FEATURE_COLUMNS,
+            LABEL_COLUMN,
+        ]
 
-    # Chỉ ghi khi schema đã hợp lệ.
-    with target_path.open("a", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=fieldnames)
+    # Ghi dữ liệu vào CSV.
+    with target_path.open(
+        "a",
+        newline="",
+        encoding="utf-8-sig",
+    ) as f:
+        writer = csv.DictWriter(
+            f,
+            fieldnames=fieldnames,
+        )
 
         if target_path.stat().st_size == 0:
             writer.writeheader()
 
         writer.writerow(row_to_save)
 
-    return f"Đã thêm domain vào {target_path.name}, label={label_value}"
+    return (
+        f"Đã thêm domain vào {target_path.name}, "
+        f"label={label_value}"
+    )

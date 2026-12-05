@@ -146,16 +146,4 @@ if __name__ == "__main__":
 
     result = predict(features)
 
-    print("\n" + "=" * 60)
-    print("KẾT QUẢ PHÁT HIỆN")
-    print("=" * 60)
-
-    print(f"Label       : {result.label}")
-    print(f"Risk Score  : {result.score}/100")
-    print(f"Confidence  : {result.confidence:.4f}")
-
-    print("\nGIẢI THÍCH:")
-    print(result.explanation)
-
-    print("=" * 60)
 

@@ -17,8 +17,8 @@ def load_thresholds() -> tuple[float, float]:
 
     decision = config.get("decision", {})
 
-    low = float(decision.get("low_threshold", 0.27))
-    high = float(decision.get("high_threshold", 0.93))
+    low = float(decision.get("low_threshold", 0.3))
+    high = float(decision.get("high_threshold", 0.8))
 
     if not 0 < low < high < 1:
         raise ValueError(
