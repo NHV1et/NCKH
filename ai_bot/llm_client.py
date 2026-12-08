@@ -18,8 +18,8 @@ FEATURE_DESCRIPTIONS = {
     },
 
     "has_sus_sign": {
-        1: "Domain chứa ký tự đáng ngờ.",
-        0: "Domain không chứa ký tự đáng ngờ."
+        1: "Domain chứa ký tự đặc biệt.",
+        0: "Domain không chứa ký tự đặc biệt."
     },
 
     "has_prefix": {
@@ -28,19 +28,19 @@ FEATURE_DESCRIPTIONS = {
     },
 
     "has_signature": {
-        0: "Domain thuộc nhóm đuôi .gov.vn, .gov hoặc .vn.",
-        1: "Domain thuộc nhóm đuôi khác, không nằm trong các nhóm được quy định.",
-        2: "Domain thuộc nhóm đuôi .com, .org, .net hoặc .edu."
+        0: "Domain sử dụng tên miền cấp cao của cơ quan chính phủ",
+        1: "Domain không sử dụng tên miền cấp cao của cơ quan chính phủ",
+        2: "Domain không sử dụng tên miền cấp cao của cơ quan chính phủ"
     },
 
     "has_icon": {
-        0: "Website có khai báo biểu tượng shortcut icon.",
-        1: "Không tìm thấy khai báo shortcut icon trên website."
+        0: "Có biểu tượng website (favicon)",
+        1: "Không có biểu tượng website (favicon)"
     },
 
     "long_url": {
-        0: "Domain có độ dài không quá 40 ký tự.",
-        1: "Domain có độ dài lớn hơn 40 ký tự."
+        0: "Domain có độ dài bình thường",
+        1: "Tên miền có độ dài bất thường "
     },
 
     "domain_has_https": {
@@ -54,13 +54,13 @@ FEATURE_DESCRIPTIONS = {
     },
 
     "has_index": {
-        1: "Không tìm thấy kết quả lập chỉ mục của domain trên Google.",
-        0: "Tìm thấy kết quả lập chỉ mục của domain trên Google."
+        1: "Website không được Google lập chỉ mục.",
+        0: "Website được Google lập chỉ mục."
     },
 
     "has_sus_port": {
-        1: "Website có ít nhất một cổng đang mở nằm ngoài danh sách cổng phổ biến được quy định.",
-        0: "Không phát hiện cổng đang mở nằm ngoài danh sách cổng phổ biến được quy định."
+        1: "Website có sử dụng các cổng dịch vụ bất thường.",
+        0: "Website không sử dụng các cổng dịch vụ bất thường."
     },
 
     "has_dns_records": {
@@ -69,13 +69,13 @@ FEATURE_DESCRIPTIONS = {
     },
 
     "short_domain_age": {
-        1: "Domain có tuổi đời dưới 1 năm.",
+        1: "Domain có tuổi đời ngắn",
         0: "Domain có tuổi đời từ 1 năm trở lên."
     },
 
     "short_domain_registation_length": {
-        1: "Thời hạn đăng ký domain dưới 1 năm.",
-        0: "Thời hạn đăng ký domain từ 1 năm trở lên."
+        1: "Thời hạn đăng ký hoặc gia hạn tên miền ngắn.",
+        0: "Thời hạn đăng ký hoặc gia hạn tên miền từ 1 năm trở lên."
     },
 
     "trusted_ssl_certificate": {
@@ -91,8 +91,8 @@ FEATURE_DESCRIPTIONS = {
     },
 
     "on_mouse_over": {
-        1: "Website có đoạn mã onmouseover=\"window.status\".",
-        0: "Không phát hiện đoạn mã onmouseover=\"window.status\"."
+        1: "Website có đoạn mã chuyển hướng qua nhiều trang trung gian.",
+        0: "Không phát hiện đoạn mã chuyển hướng qua nhiều trang trung gian."
     },
 
     "multi_web_forward": {
@@ -101,13 +101,13 @@ FEATURE_DESCRIPTIONS = {
     },
 
     "abnormal_url_anchor": {
-        1: "Tỷ lệ liên kết có href=\"#\" vượt quá 60% tổng số liên kết.",
-        0: "Tỷ lệ liên kết có href=\"#\" không vượt quá 60% tổng số liên kết."
+        1: "Tỷ lệ URL Anchor bất thường",
+        0: "Tỷ lệ URL Anchor không vượt quá 60% tổng số liên kết."
     },
 
     "has_emc": {
-        1: "Không có kết nối emc.",
-        0: "Có kết nối emc."
+        1: "Không có chứng nhận emc.",
+        0: "Có chứng nhận emc."
     },
 
     "has_iframe_hidden": {
@@ -116,18 +116,18 @@ FEATURE_DESCRIPTIONS = {
     },
 
     "has_nca": {
-        0: "Domain có phản hồi HTTP 200 từ trang tra cứu tín nhiệm mạng.",
-        1: "Domain không nhận được phản hồi HTTP 200 từ trang tra cứu tín nhiệm mạng."
+        0: "Được Hiệp hội An ninh mạng quốc gia (NCA) công nhận",
+        1: "Không được Hiệp hội An ninh mạng quốc gia (NCA) công nhận"
     },
 
     "high_web_rank": {
-        0: "Website có thứ hạng quốc gia dưới 100.000 theo dữ liệu Similarweb.",
-        1: "Website không có thứ hạng quốc gia dưới 100.000 theo dữ liệu Similarweb hoặc không tìm thấy thông tin thứ hạng."
+        0: "Điểm xếp hạng website thấp",
+        1: "Điểm xếp hạng website cao."
     },
 
     "high_domain_rating": {
-        0: "Domain có Domain Rating lớn hơn 50 theo dữ liệu Ahrefs.",
-        1: "Domain có Domain Rating không lớn hơn 50 theo dữ liệu Ahrefs."
+        0: "Điểm đánh giá tên miền cao.",
+        1: "Điểm đánh giá tên miền thấp."
     },
 }
 
