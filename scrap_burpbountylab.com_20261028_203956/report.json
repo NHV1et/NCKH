@@ -1,0 +1,536 @@
+{
+  "domain_info": {
+    "Domain": "burpbountylab.com",
+    "Registrar": "HOSTINGER operations, UAB",
+    "Creation_Date": "08-03-2026",
+    "Expiration_Date": "08-03-2027",
+    "Registrant_Name": "N/A",
+    "domainAge": "0 years 234 days"
+  },
+  "ssl_info": {},
+  "port_info": [
+    {
+      "Port": "22",
+      "Proto": "tcp",
+      "Service": "ssh"
+    },
+    {
+      "Port": "80",
+      "Proto": "tcp",
+      "Service": "http"
+    }
+  ],
+  "dns_info": {
+    "A": [
+      "5.189.168.252"
+    ],
+    "NS": [
+      "ns1.dns-parking.com.",
+      "ns2.dns-parking.com."
+    ],
+    "SOA": [
+      "ns1.dns-parking.com. dns.hostinger.com. 2026102201 10000 2400 604800 600"
+    ]
+  },
+  "technologies": [
+    {
+      "plugin": "dwr",
+      "category": "other",
+      "value": null,
+      "details": [],
+      "module": []
+    },
+    {
+      "plugin": "HTTPServer",
+      "category": "server",
+      "value": "gunicorn",
+      "details": [
+        "gunicorn"
+      ],
+      "module": []
+    },
+    {
+      "plugin": "WordPress",
+      "category": "cms",
+      "value": null,
+      "details": [],
+      "module": []
+    }
+  ],
+  "waf": [],
+  "hidden_endpoints": [],
+  "cves": [
+    {
+      "cve_id": "cve-2020-5902",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "description": "F5 BIG-IP versions 15.0.0-15.1.0.3, 14.1.0-14.1.2.5, 13.1.0-13.1.3.3, 12.1.0-12.1.5.1, and 11.6.1-11.6.5.1, the Traffic Management User Interface (TMUI), also referred to as the Configuration utility, has a Remote Code Execution (RCE) vulnerability in undisclosed pages.",
+      "source_script": "CVE-2020-5902",
+      "reference": "http://packetstormsecurity.com/files/158333/BIG-IP-TMUI-Remote-Code-Execution.html",
+      "matched_at": "http://burpbountylab.com/tmui/login.jsp/..;/tmui/locallb/workspace/fileRead.jsp?fileName=/etc/passwd"
+    },
+    {
+      "cve_id": "cve-2026-21589",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "description": "Atlassian products including Jira, Confluence, and Bitbucket Data Center contain a pre-authentication arbitrary file read vulnerability in the shared atlassian-plugins-webresource library. The library improperly handles double colons (::) as path separators in the resource routing, allowing unauthenticated attackers to traverse the filesystem and read arbitrary files within the application server's webroot, including sensitive configuration files such as web.xml and crowd.properties containing plaintext credentials.\n",
+      "source_script": "CVE-2026-21589",
+      "reference": "https://labs.watchtowr.com/you-wont-hear-about-these-even-in-myths-atlassian-jira-confluence-and-more-pre-auth-arbitrary-file-read-cve-2026-21589/",
+      "matched_at": "http://burpbountylab.com/s/1/_/download/resources/com.atlassian.confluence.plugins.dashboard-actions/images/..::..::..::..::..::..::..::..::WEB-INF::web.xml"
+    },
+    {
+      "cve_id": "cve-2019-11510",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 10,
+      "description": "Pulse Secure Pulse Connect Secure (PCS) 8.2 before 8.2R12.1, 8.3 before 8.3R7.1, and 9.0 before 9.0R3.4 all contain an arbitrary file reading vulnerability that could allow unauthenticated remote attackers to send a specially crafted URI to gain improper access.",
+      "source_script": "CVE-2019-11510",
+      "reference": "https://blog.orange.tw/2019/09/attacking-ssl-vpn-part-3-golden-pulse-secure-rce-chain.html",
+      "matched_at": "http://burpbountylab.com/dana-na/../dana/html5acc/guacamole/../../../../../../etc/passwd?/dana/html5acc/guacamole/"
+    },
+    {
+      "cve_id": "cve-2020-2551",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "description": "Oracle WebLogic Server (Oracle Fusion Middleware (component: WLS Core Components) is susceptible to a remote code execution vulnerability. Supported versions that are affected are 10.3.6.0.0, 12.1.3.0.0, 2.2.1.3.0 and 12.2.1.4.0. This easily exploitable vulnerability could allow unauthenticated attackers with network access via IIOP to compromise Oracle WebLogic Server.\n",
+      "source_script": "CVE-2020-2551",
+      "reference": "https://github.com/hktalent/CVE-2020-2551",
+      "matched_at": "http://burpbountylab.com/console/login/LoginForm.jsp"
+    },
+    {
+      "cve_id": "cve-2019-19781",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "description": "Citrix Application Delivery Controller (ADC) and Gateway 10.5, 11.1, 12.0, 12.1, and 13.0 are susceptible to directory traversal vulnerabilities.",
+      "source_script": "CVE-2019-19781",
+      "reference": "https://support.citrix.com/article/CTX267027",
+      "matched_at": "http://burpbountylab.com/vpn/../vpns/cfg/smb.conf"
+    },
+    {
+      "cve_id": "cve-2020-17506",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "description": "Artica Web Proxy 4.30.00000000 allows remote attacker to bypass privilege detection and gain web backend administrator privileges through SQL injection of the apikey parameter in fw.login.php.",
+      "source_script": "CVE-2020-17506",
+      "reference": "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-17506",
+      "matched_at": "http://burpbountylab.com/fw.login.php?apikey=%27UNION%20select%201,%27YToyOntzOjM6InVpZCI7czo0OiItMTAwIjtzOjIyOiJBQ1RJVkVfRElSRUNUT1JZX0lOREVYIjtzOjE6IjEiO30=%27;"
+    },
+    {
+      "cve_id": "cve-2009-0545",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 10,
+      "description": "ZeroShell 1.0beta11 and earlier via cgi-bin/kerbynet allows remote attackers to execute arbitrary commands through shell metacharacters in the type parameter in a NoAuthREQ x509List action.",
+      "source_script": "CVE-2009-0545",
+      "reference": "https://www.exploit-db.com/exploits/8023",
+      "matched_at": "http://burpbountylab.com/cgi-bin/kerbynet?Section=NoAuthREQ&Action=x509List&type=*%22;/root/kerbynet.cgi/scripts/getkey%20../../../etc/passwd;%22"
+    },
+    {
+      "cve_id": "cve-2018-13379",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "critical",
+      "cvss_score": 9.8,
+      "description": "Fortinet FortiOS 6.0.0 to 6.0.4, 5.6.3 to 5.6.7 and 5.4.6 to 5.4.12 and FortiProxy 2.0.0, 1.2.0 to 1.2.8, 1.1.0 to 1.1.6, 1.0.0 to 1.0.7 under SSL VPN web portal allows an unauthenticated attacker to download system files via special crafted HTTP resource requests due to improper limitation of a pathname to a restricted directory (path traversal).",
+      "source_script": "CVE-2018-13379",
+      "reference": "https://fortiguard.com/advisory/FG-IR-18-384",
+      "matched_at": "http://burpbountylab.com/remote/fgt_lang?lang=/../../../..//////////dev/cmdb/sslvpn_websession"
+    },
+    {
+      "cve_id": "cve-2020-13886",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "Intelbras TIP 200 60.61.75.15, TIP 200 LITE 60.61.75.15, and TIP 300 65.61.75.22 are vulnerable to local file inclusion via the 'page' parameter in /cgi-bin/cgiServer.exx, allowing unauthenticated attackers to read arbitrary files such as /etc/passwd.\n",
+      "source_script": "CVE-2020-13886",
+      "reference": "https://lucxs.medium.com/cve-2020-13886-lfi-voip-intelbras-d30f27a39b22",
+      "matched_at": "http://burpbountylab.com/cgi-bin/cgiServer.exx?page=..%2F..%2F..%2F..%2F..%2Fetc%2Fpasswd"
+    },
+    {
+      "cve_id": "cve-2021-41773",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the expected document root. If files outside of the document root are not protected by \"require all denied\" these requests can succeed. Additionally, this flaw could leak the source of interpreted files like CGI scripts. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions.\n",
+      "source_script": "CVE-2021-41773",
+      "reference": "https://github.com/apache/httpd/commit/e150697086e70c552b2588f369f2d17815cb1782",
+      "matched_at": "http://burpbountylab.com/cgi-bin/.%2e/.%2e/.%2e/.%2e/etc/passwd"
+    },
+    {
+      "cve_id": "cve-2019-8442",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "Jira before version 7.13.4, from version 8.0.0 before version 8.0.4, and from version 8.1.0 before version 8.1.1, allows remote attackers to access files in the Jira webroot under the META-INF directory via local file inclusion.",
+      "source_script": "CVE-2019-8442",
+      "reference": "https://jira.atlassian.com/browse/JRASERVER-69241",
+      "matched_at": "http://burpbountylab.com/s/3LKFOx1Z6dMswcIjndUwBahjWfb/_/WEB-INF/classes/META-INF/maven/com.atlassian.jira/jira-core/pom.xml"
+    },
+    {
+      "cve_id": "cve-2021-46417",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "Franklin Fueling Systems Colibri Controller Module 1.8.19.8580 is susceptible to local file inclusion because of insecure handling of a download function that leads to disclosure of internal files due to path traversal with root privileges.\n",
+      "source_script": "CVE-2021-46417",
+      "reference": "https://packetstormsecurity.com/files/166671/Franklin-Fueling-Systems-Colibri-Controller-Module-1.8.19.8580-Local-File-Inclusion.html",
+      "matched_at": "http://burpbountylab.com/cgi-bin/tsaupload.cgi?file_name=../../../../../..//etc/passwd&password"
+    },
+    {
+      "cve_id": "cve-2020-3452",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "Cisco Adaptive Security Appliance (ASA) Software and Cisco Firepower Threat Defense (FTD) Software is vulnerable to local file inclusion due to directory traversal attacks that can read sensitive files on a targeted system because of a lack of proper input validation of URLs in HTTP requests processed by an affected device. An attacker could exploit this vulnerability by sending a crafted HTTP request containing directory traversal character sequences to an affected device. A successful exploit could allow the attacker to view arbitrary files within the web services file system on the targeted device. The web services file system is enabled when the affected device is configured with either WebVPN or AnyConnect features. This vulnerability cannot be used to obtain access to ASA or FTD system files or underlying operating system (OS) files.\n",
+      "source_script": "CVE-2020-3452",
+      "reference": "https://twitter.com/aboul3la/status/1286012324722155525",
+      "matched_at": "http://burpbountylab.com/+CSCOT+/translation-table?type=mst&textdomain=/%2bCSCOE%2b/portal_inc.lua&default-language&lang=../"
+    },
+    {
+      "cve_id": "cve-2019-1653",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "Cisco Small Business RV320 and RV325 Dual Gigabit WAN VPN Routers could allow an unauthenticated remote attacker to retrieve sensitive information due to improper access controls for URLs. An attacker could exploit this vulnerability by connecting to an affected device via HTTP or HTTPS and requesting specific URLs. A successful exploit could allow the attacker to download the router configuration or detailed diagnostic information.\n",
+      "source_script": "CVE-2019-1653",
+      "reference": "https://tools.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-20190123-rv-info",
+      "matched_at": "http://burpbountylab.com/cgi-bin/config.exp"
+    },
+    {
+      "cve_id": "cve-2017-9833",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "BOA Web Server 0.94.14 is susceptible to arbitrary file access. The server allows the injection of \"../..\" using the FILECAMERA variable sent by GET to read files with root privileges and without using access credentials.",
+      "source_script": "CVE-2017-9833",
+      "reference": "https://www.exploit-db.com/exploits/42290",
+      "matched_at": "http://burpbountylab.com/cgi-bin/wapopen?B1=OK&NO=CAM_16&REFRESH_TIME=Auto_00&FILECAMERA=../../etc/passwd%00&REFRESH_HTML=auto.htm&ONLOAD_HTML=onload.htm&STREAMING_HTML=streaming.htm&NAME=admin&PWD=admin&PIC_SIZE=0"
+    },
+    {
+      "cve_id": "cve-2015-4632",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "Koha 3.14.x before 3.14.16, 3.16.x before 3.16.12, 3.18.x before 3.18.08, and 3.20.x before 3.20.1 allow remote attackers to read arbitrary files via a ..%2f (dot dot encoded slash) in the template_path parameter to (1) svc/virtualshelves/search or (2) svc/members/search.",
+      "source_script": "CVE-2015-4632",
+      "reference": "https://www.exploit-db.com/exploits/37388",
+      "matched_at": "http://burpbountylab.com/cgi-bin/koha/svc/virtualshelves/search?template_path=..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2f..%2fetc%2fpasswd"
+    },
+    {
+      "cve_id": "cve-2025-34023",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "high",
+      "cvss_score": 7.5,
+      "description": "Karel IP Phone IP1211 Web Management Panel is vulnerable to local file inclusion and can allow remote attackers to access arbitrary files stored on the remote device via the 'cgiServer.exx' endpoint and the 'page' parameter.",
+      "source_script": "CVE-2025-34023",
+      "reference": "https://cxsecurity.com/issue/WLB-2020100038",
+      "matched_at": "http://burpbountylab.com/cgi-bin/cgiServer.exx?page=../../../../../../../../../../../etc/passwd"
+    },
+    {
+      "cve_id": "cve-2017-9506",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "medium",
+      "cvss_score": 6.1,
+      "description": "The Atlassian Jira IconUriServlet of the OAuth Plugin from version 1.3.0 before version 1.9.12 and from version 2.0.0 before version 2.0.4 contains a cross-site scripting vulnerability which allows remote attackers to access the content of internal network resources and/or perform an attack via Server Side Request Forgery.",
+      "source_script": "CVE-2017-9506",
+      "reference": "http://dontpanic.42.nl/2017/12/there-is-proxy-in-your-atlassian.html",
+      "matched_at": "http://burpbountylab.com/plugins/servlet/oauth/users/icon-uri?consumerUri=http://dbgvmieu5rau8mcu0k2gr51txft9kwg4d.oast.me"
+    },
+    {
+      "cve_id": "cve-2019-3403",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "medium",
+      "cvss_score": 5.3,
+      "description": "Jira before version 7.13.3, from version 8.0.0 before version 8.0.4, and from version 8.1.0 before version 8.1.1 is susceptible to an incorrect authorization check in the /rest/api/2/user/picker rest resource, enabling an attacker to enumerate usernames and gain improper access.",
+      "source_script": "CVE-2019-3403",
+      "reference": "https://jira.atlassian.com/browse/JRASERVER-69242",
+      "matched_at": "http://burpbountylab.com/rest/api/2/user/picker?query"
+    },
+    {
+      "cve_id": "cve-2020-29453",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "medium",
+      "cvss_score": 5.3,
+      "description": "The CachingResourceDownloadRewriteRule class in Jira Server and Jira Data Center allowed unauthenticated remote attackers to read arbitrary files within WEB-INF and META-INF directories via an incorrect path access check.",
+      "source_script": "CVE-2020-29453",
+      "reference": "https://jira.atlassian.com/browse/JRASERVER-72014",
+      "matched_at": "http://burpbountylab.com/s/3LKFOsGsLKU0gNdKiCFHly5VQ5b/_/%2e/WEB-INF/classes/META-INF/maven/com.atlassian.jira/jira-core/pom.xml"
+    },
+    {
+      "cve_id": "cve-2021-26086",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "medium",
+      "cvss_score": 5.3,
+      "description": "Affected versions of Atlassian Jira Limited Server and Data Center are vulnerable to local file inclusion because they allow remote attackers to read particular files via a path traversal vulnerability in the /WEB-INF/web.xml endpoint.",
+      "source_script": "CVE-2021-26086",
+      "reference": "https://jira.atlassian.com/browse/JRASERVER-72695",
+      "matched_at": "http://burpbountylab.com/s/3LKFOqwSaeAByftHS7uIG7HOyhM/_/;/WEB-INF/web.xml"
+    },
+    {
+      "cve_id": "cve-2011-0049",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "medium",
+      "cvss_score": 5,
+      "description": "A directory traversal vulnerability in the _list_file_get function in lib/Majordomo.pm in Majordomo 2 before 20110131 allows remote attackers to read arbitrary files via .. (dot dot) sequences in the help command, as demonstrated using (1) a crafted email and (2) cgi-bin/mj_wwwusr in the web interface.",
+      "source_script": "CVE-2011-0049",
+      "reference": "https://www.exploit-db.com/exploits/16103",
+      "matched_at": "http://burpbountylab.com/cgi-bin/mj_wwwusr?passw&list=GLOBAL&user&func=help&extra=/../../../../../../../../etc/passwd"
+    },
+    {
+      "cve_id": "cve-2019-8449",
+      "source_tool": "nuclei",
+      "port": null,
+      "service": null,
+      "version": null,
+      "severity": "medium",
+      "cvss_score": 5.3,
+      "description": "Jira before 8.4.0 is susceptible to information disclosure. The /rest/api/latest/groupuserpicker resource can allow an attacker to enumerate usernames, and thereby potentially obtain sensitive information, modify data, and/or execute unauthorized operations.",
+      "source_script": "CVE-2019-8449",
+      "reference": "https://www.doyler.net/security-not-included/more-jira-enumeration",
+      "matched_at": "http://burpbountylab.com/rest/api/latest/groupuserpicker?query=1&maxResults=50000&showAvatar=true"
+    }
+  ],
+  "general_vulnerabilities": [
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator/mappings: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator/metrics: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator/loggers: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator/env: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator/beans: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator/health: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "http://localhost:8080/actuator/heapdump: Spring Boot Actuator endpoint discovered via /actuator _links.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750001"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "/actuator/health: Spring Boot Actuator health endpoint exposed.",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/#health",
+      "raw_id": "750002"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "/actuator/env: Spring Boot Actuator endpoint exposed (valid JSON response).",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750004"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "/actuator/mappings: Spring Boot Actuator endpoint exposed (valid JSON response).",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750004"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "/actuator/metrics: Spring Boot Actuator endpoint exposed (valid JSON response).",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750004"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "/actuator/beans: Spring Boot Actuator endpoint exposed (valid JSON response).",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750004"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "misconfig",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "/actuator/loggers: Spring Boot Actuator endpoint exposed (valid JSON response).",
+      "reference": "https://docs.spring.io/spring-boot/docs/current/actuator-api/html/",
+      "raw_id": "750004"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "missing_security_header",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "Suggested security header missing: referrer-policy.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy",
+      "raw_id": "013587"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "missing_security_header",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "Suggested security header missing: x-content-type-options.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options",
+      "raw_id": "013587"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "missing_security_header",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "Suggested security header missing: strict-transport-security.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security",
+      "raw_id": "013587"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "missing_security_header",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "Suggested security header missing: permissions-policy.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy",
+      "raw_id": "013587"
+    },
+    {
+      "source_tool": "nikto",
+      "category": "missing_security_header",
+      "severity": "low",
+      "url": "burpbountylab.com/",
+      "description": "Suggested security header missing: content-security-policy.",
+      "reference": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP",
+      "raw_id": "013587"
+    }
+  ]
+}

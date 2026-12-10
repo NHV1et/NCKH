@@ -1,0 +1,74 @@
+{
+  "Technologies": [
+    {
+      "template-id": "waf-detect",
+      "extracted-results": "aspgeneric"
+    },
+    {
+      "template-id": "metatag-cms",
+      "extracted-results": [
+        "Microsoft SharePoint"
+      ]
+    },
+    {
+      "template-id": "microsoft-iis-version",
+      "extracted-results": [
+        "Microsoft-IIS/10.0"
+      ]
+    },
+    {
+      "template-id": "tech-detect",
+      "extracted-results": "microsoft-asp.net"
+    },
+    {
+      "template-id": "tech-detect",
+      "extracted-results": "slick"
+    },
+    {
+      "template-id": "tech-detect",
+      "extracted-results": "owl-carousel"
+    },
+    {
+      "template-id": "tech-detect",
+      "extracted-results": "font-awesome"
+    },
+    {
+      "template-id": "tech-detect",
+      "extracted-results": "bootstrap"
+    },
+    {
+      "template-id": "tech-detect",
+      "extracted-results": "ms-iis"
+    }
+  ],
+  "Vulnerabilities": [
+    {
+      "template-id": "zip-backup-files",
+      "type": "http",
+      "extracted-results": null,
+      "description": "Multiple compressed backup files were detected.",
+      "severity": "medium"
+    },
+    {
+      "template-id": "weak-cipher-suites",
+      "type": "ssl",
+      "extracted-results": "tls-1.1",
+      "description": "A weak cipher is defined as an encryption/decryption algorithm that uses a key of insufficient length. Using an insufficient length for a key in an encryption/decryption algorithm opens up the possibility (or probability) that the encryption scheme could be broken.",
+      "severity": "low"
+    },
+    {
+      "template-id": "ms-front-page-misconfig",
+      "type": "http",
+      "extracted-results": null,
+      "description": "Microsoft FrontPage Server Extensions configuration files were accessible, exposing version details, directory paths, and other configurations. This was a common misconfiguration on old (2000s) IIS servers with FrontPage Server Extensions installed.\n",
+      "severity": "low"
+    },
+    {
+      "template-id": "trace-axd-expose",
+      "type": "http",
+      "extracted-results": null,
+      "description": "ASP.NET Trace.AXD information was exposed.",
+      "severity": "low"
+    }
+  ]
+}
