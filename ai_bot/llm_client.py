@@ -7,7 +7,7 @@ client = OpenAI(
     timeout=120.0,
 )
 
-MODEL_NAME = "model-qlks"
+MODEL_NAME = "qwen2.5:3b-instruct"
 
 
 # Diễn giải feature thành dấu hiệu bảo mật dễ hiểu.
